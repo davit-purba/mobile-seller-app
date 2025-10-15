@@ -1,0 +1,82 @@
+import React from "react";
+import { StyleSheet, View, Text, Button } from "react-native";
+import RNModal from "react-native-modal";
+
+type ModalProps = {
+  isVisible: boolean;
+  children: React.ReactNode;
+  [x: string]: any;
+};
+
+export const Alert = ({
+  isVisible = false,
+  children,
+  ...props
+}: ModalProps) => {
+  return (
+    <RNModal
+      isVisible={isVisible}
+      animationIn="fadeIn"
+      animationOut="fadeOut"
+      animationInTiming={500}
+      useNativeDriver={true}
+      {...props}
+    >
+      {children}
+    </RNModal>
+  );
+};
+
+const AlertContainer = ({ children }: { children: React.ReactNode }) => (
+  <View style={styles.container}>{children}</View>
+);
+
+const AlertHeader = ({ title }: { title: string }) => (
+  <View style={styles.header}>
+    <Text style={styles.text}>{title}</Text>
+  </View>
+);
+
+const AlertBody = ({ children }: { children?: React.ReactNode }) => (
+  <View style={styles.body}>{children}</View>
+);
+
+const AlertFooter = ({ children }: { children?: React.ReactNode }) => (
+  <View style={styles.footer}>{children}</View>
+);
+
+const styles = StyleSheet.create({
+  container: {
+    backgroundColor: "#ffffff",
+    borderRadius: 25,
+  },
+  header: {
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  text: {
+    paddingTop: 10,
+    textAlign: "center",
+    fontSize: 24,
+  },
+  body: {
+    justifyContent: "center",
+    paddingHorizontal: 15,
+    minHeight: 100,
+  },
+  footer: {
+    justifyContent: "center",
+    alignItems: "center",
+    padding: 10,
+    flexDirection: "row",
+  },
+  halfButton: {
+    width: "50%",
+    marginHorizontal: 5,
+  },
+});
+
+Alert.Header = AlertHeader;
+Alert.Container = AlertContainer;
+Alert.Body = AlertBody;
+Alert.Footer =AlertFooter;
